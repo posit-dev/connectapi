@@ -46,11 +46,11 @@ Other deployment functions:
 ``` r
 
 bundle_static(system.file("logo.png", package = "connectapi"))
-#> Bundling directory (/tmp/Rtmp48rj0o/bundledir1a061c3f74a8)
+#> Bundling directory (/tmp/RtmpoCWPqh/bundledir1d5c32e8b09c)
 #> Posit Connect Bundle: 
-#>   Path: /tmp/Rtmp48rj0o/bundle1a0612b33b9f.tar.gz
+#>   Path: /tmp/RtmpoCWPqh/bundle1d5c7843aa43.tar.gz
 #>   Size: 23.9K
 #> 
-#> bundle_path("/tmp/Rtmp48rj0o/bundle1a0612b33b9f.tar.gz")
+#> bundle_path("/tmp/RtmpoCWPqh/bundle1d5c7843aa43.tar.gz")
 #> 
 ```
