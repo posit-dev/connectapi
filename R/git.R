@@ -111,6 +111,8 @@ repo_check_manifest_dirs <- function(client, repository, branch) {
 #' @param name The "name" / unique identifier for the content. Defaults to a random character string
 #' @param title The "title" of the content
 #' @param content An R6 Content object (i.e. the result of `content_item()`)
+#' @param polling Whether Connect should poll the repository for updates and
+#'   redeploy when the branch changes. Defaults to `TRUE`.
 #' @param enabled Whether Connect will enable automatic polling for repository updates
 #' @param ... Additional options for defining / specifying content attributes
 #'
@@ -128,6 +130,7 @@ deploy_repo <- function(
   subdirectory,
   name = create_random_name(),
   title = name,
+  polling = TRUE,
   ...
 ) {
   validate_R6_class(client, "Connect")
@@ -144,7 +147,8 @@ deploy_repo <- function(
   deployed_content$repo_set(
     repository = repository,
     branch = branch,
-    directory = subdirectory
+    directory = subdirectory,
+    polling = polling
   )
 
   task <- deployed_content$deploy()

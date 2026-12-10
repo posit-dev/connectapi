@@ -517,7 +517,7 @@ to unset variables.}
   Adjust Git repository
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{Content$repo_set(repository, branch = "main", directory = ".", polling = FALSE)}
+    \preformatted{Content$repo_set(repository, branch = "main", directory = ".", polling = TRUE)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{

@@ -58,7 +58,48 @@ with_mock_api({
       item$repo_set(repository = "https://github.com/posit-dev/connectapi"),
       "https://connect.example/__api__/v1/content/c3426b0b/repository",
       '{"repository":"https://github.com/posit-dev/connectapi",',
+      '"branch":"main","directory":".","polling":true}'
+    )
+    expect_PUT(
+      item$repo_set(
+        repository = "https://github.com/posit-dev/connectapi",
+        polling = FALSE
+      ),
+      "https://connect.example/__api__/v1/content/c3426b0b/repository",
+      '{"repository":"https://github.com/posit-dev/connectapi",',
       '"branch":"main","directory":".","polling":false}'
+    )
+  })
+
+  test_that("deploy_repo passes polling through to repo_set", {
+    con <- Connect$new(server = "https://connect.example", api_key = "fake")
+    local_mocked_bindings(
+      content_ensure = function(...) {
+        list(guid = "c3426b0b-e21d-3d80-c698-a935ad614066")
+      }
+    )
+    expect_PUT(
+      deploy_repo(
+        con,
+        "https://github.com/posit-dev/connectapi",
+        "main",
+        "subdir"
+      ),
+      "https://connect.example/__api__/v1/content/c3426b0b/repository",
+      '{"repository":"https://github.com/posit-dev/connectapi",',
+      '"branch":"main","directory":"subdir","polling":true}'
+    )
+    expect_PUT(
+      deploy_repo(
+        con,
+        "https://github.com/posit-dev/connectapi",
+        "main",
+        "subdir",
+        polling = FALSE
+      ),
+      "https://connect.example/__api__/v1/content/c3426b0b/repository",
+      '{"repository":"https://github.com/posit-dev/connectapi",',
+      '"branch":"main","directory":"subdir","polling":false}'
     )
   })
 

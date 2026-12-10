@@ -107,13 +107,12 @@ test_that("deploy_repo_enable works", {
   )
   expect_true(validate_R6_class(cont1, "Content"))
   expect_true(validate_R6_class(cont1, "ContentTask"))
+  poll_task(cont1)
 
   polling_enabled <- function(content) {
     git <- content$repository()
     isTRUE(git$polling)
   }
-  # TODO: flaky... how to be safer?
-  Sys.sleep(5) # sleep for deployment...?
   expect_true(polling_enabled(cont1))
   res <- deploy_repo_enable(cont1, FALSE)
   expect_false(polling_enabled(cont1))
