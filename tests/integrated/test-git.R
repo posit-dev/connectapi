@@ -112,8 +112,7 @@ test_that("deploy_repo_enable works", {
     git <- content$repository()
     isTRUE(git$polling)
   }
-  # TODO: flaky... how to be safer?
-  Sys.sleep(5) # sleep for deployment...?
+  # deploy_repo() sets polling = TRUE when it creates the repository record
   expect_true(polling_enabled(cont1))
   res <- deploy_repo_enable(cont1, FALSE)
   expect_false(polling_enabled(cont1))
