@@ -13,6 +13,7 @@ deploy_repo(
   subdirectory,
   name = create_random_name(),
   title = name,
+  polling = TRUE,
   ...
 )
 
@@ -32,6 +33,9 @@ deploy_repo_update(content)
 \item{name}{The "name" / unique identifier for the content. Defaults to a random character string}
 
 \item{title}{The "title" of the content}
+
+\item{polling}{Whether Connect should poll the repository for updates and
+redeploy when the branch changes. Defaults to \code{TRUE}.}
 
 \item{...}{Additional options for defining / specifying content attributes}
 

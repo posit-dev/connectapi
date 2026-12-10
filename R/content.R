@@ -347,7 +347,7 @@ Content <- R6::R6Class(
       repository,
       branch = "main",
       directory = ".",
-      polling = FALSE
+      polling = TRUE
     ) {
       guid <- self$content$guid
       error_if_less_than(self$connect$version, "2022.12.0")
