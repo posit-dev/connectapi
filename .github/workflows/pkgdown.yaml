@@ -37,7 +37,7 @@ jobs:
         uses: posit-dev/with-connect@main
         with:
           # Runs on the default version in the with-connect action
-          license: ${{ secrets.CONNECT_LICENSE_FILE }}
+          license: ${{ secrets.CONNECT_LICENSE_TESTING }}
           command: |
             Rscript -e 'pkgdown::build_site_github_pages(new_process = FALSE, install = FALSE)'
 

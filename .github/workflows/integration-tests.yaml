@@ -56,7 +56,7 @@ jobs:
           CONNECTAPI_INTEGRATED: "true"
         with:
           version: ${{ matrix.version }}
-          license: ${{ secrets.CONNECT_LICENSE_FILE }}
+          license: ${{ secrets.CONNECT_LICENSE_TESTING }}
           command: |
             Rscript -e 'source("tests/test-integrated.R")'
 

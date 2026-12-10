@@ -34,7 +34,7 @@ jobs:
           CONNECTAPI_INTEGRATED: "true"
         with:
           # Runs on the default version in the with-connect action
-          license: ${{ secrets.CONNECT_LICENSE_FILE }}
+          license: ${{ secrets.CONNECT_LICENSE_TESTING }}
           command: |
             Rscript -e '
               covr::codecov(
