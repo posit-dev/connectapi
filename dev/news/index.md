@@ -2,7 +2,19 @@
 
 ## connectapi (development version)
 
+- [`deploy_repo()`](https://posit-dev.github.io/connectapi/dev/reference/deploy_repo.md)
+  gains a `polling` argument, passed through to the repository settings,
+  which controls whether Connect polls the git repository for updates.
+  It defaults to `TRUE`, and `Content$repo_set()` also defaults to
+  `polling = TRUE`. Recent versions of Connect use the `polling` value
+  as given rather than turning polling on after the first successful
+  deploy, so this default preserves the behavior of earlier Connect
+  versions
+  ([\#537](https://github.com/posit-dev/connectapi/issues/537)).
+
 ## connectapi 0.13.0
+
+CRAN release: 2026-11-10
 
 - Corrected the
   [`get_procs()`](https://posit-dev.github.io/connectapi/dev/reference/get_procs.md)

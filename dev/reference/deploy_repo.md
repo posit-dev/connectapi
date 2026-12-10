@@ -13,6 +13,7 @@ deploy_repo(
   subdirectory,
   name = create_random_name(),
   title = name,
+  polling = TRUE,
   ...
 )
 
@@ -47,6 +48,11 @@ deploy_repo_update(content)
 - title:
 
   The "title" of the content
+
+- polling:
+
+  Whether Connect should poll the repository for updates and redeploy
+  when the branch changes. Defaults to `TRUE`.
 
 - ...:
 

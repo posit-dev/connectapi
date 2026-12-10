@@ -41,9 +41,11 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="connectapi-development-version">connectapi (development version)<a class="anchor" aria-label="anchor" href="#connectapi-development-version"></a></h2>
-</div>
+<ul><li>
+<code><a href="../reference/deploy_repo.html">deploy_repo()</a></code> gains a <code>polling</code> argument, passed through to the repository settings, which controls whether Connect polls the git repository for updates. It defaults to <code>TRUE</code>, and <code>Content$repo_set()</code> also defaults to <code>polling = TRUE</code>. Recent versions of Connect use the <code>polling</code> value as given rather than turning polling on after the first successful deploy, so this default preserves the behavior of earlier Connect versions (<a href="https://github.com/posit-dev/connectapi/issues/537" class="external-link">#537</a>).</li>
+</ul></div>
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.13.0" id="connectapi-0130">connectapi 0.13.0<a class="anchor" aria-label="anchor" href="#connectapi-0130"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.13.0" id="connectapi-0130">connectapi 0.13.0<a class="anchor" aria-label="anchor" href="#connectapi-0130"></a></h2><p class="text-muted">CRAN release: 2026-11-10</p>
 <ul><li>Corrected the <code><a href="../reference/get_procs.html">get_procs()</a></code> documentation, which incorrectly stated that only processes on the responding node of a Highly Available cluster are returned (<a href="https://github.com/posit-dev/connectapi/issues/529" class="external-link">#529</a>).</li>
 <li>New <code><a href="../reference/get_processes.html">get_processes()</a></code> returns the processes Connect is running for content, using the <code>GET /v1/system/processes</code> endpoint added in Connect 2026.11.0. It can filter by <code>content_guid</code>, <code>owner_guid</code>, and <code>hostname</code>. On older Connect versions, it falls back to the unversioned <code>GET /metrics/procs</code> endpoint and returns the same columns (<a href="https://github.com/posit-dev/connectapi/issues/531" class="external-link">#531</a>).</li>
 <li>

@@ -513,7 +513,7 @@ Adjust Git repository
 
 #### Usage
 
-    Content$repo_set(repository, branch = "main", directory = ".", polling = FALSE)
+    Content$repo_set(repository, branch = "main", directory = ".", polling = TRUE)
 
 #### Arguments
 
