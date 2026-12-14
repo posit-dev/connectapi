@@ -97,9 +97,8 @@ test_that("get_processes and get_procs return running processes", {
   expect_false(is.na(proc$hostname))
   expect_false(is.na(proc$heartbeat))
   # Connect sometimes reports 0 in a process's first measurement (seen on
-  # 2025.03.0), so only check that a value came through. The unit tests check
-  # that values are parsed correctly.
-  expect_false(is.na(proc$ram))
+  # 2025.03.0).
+  expect_gte(as.numeric(proc$ram), 0)
 
   # Unfiltered results include it.
   all_procs <- get_processes(client)
