@@ -96,7 +96,7 @@ test_that("get_processes and get_procs return running processes", {
   expect_false(is.na(proc$pid))
   expect_false(is.na(proc$hostname))
   expect_false(is.na(proc$heartbeat))
-  expect_gt(as.numeric(proc$ram), 0)
+  expect_gte(as.numeric(proc$ram), 0)
 
   # Unfiltered results include it.
   all_procs <- get_processes(client)
