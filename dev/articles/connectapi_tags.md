@@ -60,7 +60,7 @@ tree_project_1
 
     ## Posit Connect API Client: 
     ##   Posit Connect Server: http://localhost:3939
-    ##   Posit Connect API Key: ***********Mfgd
+    ##   Posit Connect API Key: ***********gQho
 
 ``` r
 
@@ -80,7 +80,7 @@ tree_project_2
 
     ## Posit Connect API Client: 
     ##   Posit Connect Server: http://localhost:3939
-    ##   Posit Connect API Key: ***********Mfgd
+    ##   Posit Connect API Key: ***********gQho
 
 ``` r
 
@@ -122,7 +122,7 @@ In order to show how tags work, we need some content to work with.
 bnd <- bundle_static(system.file("logo.png", package = "connectapi"))
 ```
 
-    ## Bundling directory (/tmp/RtmpUzvDWx/bundledir24e56a9bd449)
+    ## Bundling directory (/tmp/RtmpAV7Trk/bundledir243e14082d15)
 
 ``` r
 
@@ -131,7 +131,7 @@ content_1 <- deploy(client, bnd)
 
     ## Getting content endpoint
 
-    ## Found EXISTING content c92ff047-9434-4878-9edf-c00a3a3da2a8 with name mwlefoodfieexombwkkeulbfd on http://localhost:3939
+    ## Found EXISTING content bab9cb3d-010f-4160-aa49-ac0d23d5706e with name mwlefoodfieexombwkkeulbfd on http://localhost:3939
 
     ## Uploading bundle
 
@@ -167,9 +167,9 @@ set_content_tag_tree(content_1, "DemoProject", "project_1")
     ##    └── project_1
 
     ## Posit Connect Content Task: 
-    ##   Content GUID: c92ff047-9434-4878-9edf-c00a3a3da2a8
-    ##   URL: http://localhost:3939/connect/#/apps/c92ff047-9434-4878-9edf-c00a3a3da2a8
-    ##   Task ID: KsjpN5eDj2qS4g6v
+    ##   Content GUID: bab9cb3d-010f-4160-aa49-ac0d23d5706e
+    ##   URL: http://localhost:3939/connect/#/apps/bab9cb3d-010f-4160-aa49-ac0d23d5706e
+    ##   Task ID: BFiMzHqhg0kWV3cX
 
 ``` r
 
@@ -183,9 +183,9 @@ set_content_tags(content_1, all_tags$DemoAudience$Sales)
     ##    └── Sales
 
     ## Posit Connect Content Task: 
-    ##   Content GUID: c92ff047-9434-4878-9edf-c00a3a3da2a8
-    ##   URL: http://localhost:3939/connect/#/apps/c92ff047-9434-4878-9edf-c00a3a3da2a8
-    ##   Task ID: KsjpN5eDj2qS4g6v
+    ##   Content GUID: bab9cb3d-010f-4160-aa49-ac0d23d5706e
+    ##   URL: http://localhost:3939/connect/#/apps/bab9cb3d-010f-4160-aa49-ac0d23d5706e
+    ##   Task ID: BFiMzHqhg0kWV3cX
 
 Content 2 is for `project_2` and both Audiences (`Sales` and `Finance`).
 
@@ -207,9 +207,9 @@ set_content_tags(
     ##    └── Finance
 
     ## Posit Connect Content Task: 
-    ##   Content GUID: bb0e517d-ade7-47bd-a707-78658e4a839e
-    ##   URL: http://localhost:3939/connect/#/apps/bb0e517d-ade7-47bd-a707-78658e4a839e
-    ##   Task ID: gRI3tWLPIdPmwUyg
+    ##   Content GUID: 092747e4-cae1-4747-b5ed-5727e69c1e56
+    ##   URL: http://localhost:3939/connect/#/apps/092747e4-cae1-4747-b5ed-5727e69c1e56
+    ##   Task ID: EMJBWOj8oPxkdYLU
 
 ### See the tags associated with content
 
@@ -258,8 +258,8 @@ content_list_by_tag(client, all_tags$DemoAudience$Sales)
     ## # A tibble: 2 × 60
     ##   guid        name  title description access_type locked locked_message archived
     ##   <chr>       <chr> <chr> <chr>       <chr>       <lgl>  <chr>          <lgl>   
-    ## 1 bb0e517d-a… pbcy… pbcy… ""          acl         FALSE  ""             FALSE   
-    ## 2 c92ff047-9… mwle… mwle… ""          acl         FALSE  ""             FALSE   
+    ## 1 092747e4-c… pbcy… pbcy… ""          acl         FALSE  ""             FALSE   
+    ## 2 bab9cb3d-0… mwle… mwle… ""          acl         FALSE  ""             FALSE   
     ## # ℹ 52 more variables: archived_at <lgl>, first_bundle_time <chr>,
     ## #   connection_timeout <lgl>, read_timeout <lgl>, init_timeout <lgl>,
     ## #   idle_timeout <lgl>, max_processes <lgl>, min_processes <lgl>,
@@ -276,7 +276,7 @@ content_list_by_tag(client, all_tags$DemoProject$project_1)
     ## # A tibble: 1 × 60
     ##   guid        name  title description access_type locked locked_message archived
     ##   <chr>       <chr> <chr> <chr>       <chr>       <lgl>  <chr>          <lgl>   
-    ## 1 c92ff047-9… mwle… mwle… ""          acl         FALSE  ""             FALSE   
+    ## 1 bab9cb3d-0… mwle… mwle… ""          acl         FALSE  ""             FALSE   
     ## # ℹ 52 more variables: archived_at <lgl>, first_bundle_time <chr>,
     ## #   connection_timeout <lgl>, read_timeout <lgl>, init_timeout <lgl>,
     ## #   idle_timeout <lgl>, max_processes <lgl>, min_processes <lgl>,
@@ -309,7 +309,7 @@ delete_tag(client, latest_tags$DemoProject)
 
     ## Posit Connect API Client: 
     ##   Posit Connect Server: http://localhost:3939
-    ##   Posit Connect API Key: ***********Mfgd
+    ##   Posit Connect API Key: ***********gQho
 
 ``` r
 
@@ -318,7 +318,7 @@ delete_tag(client, latest_tags$DemoAudience)
 
     ## Posit Connect API Client: 
     ##   Posit Connect Server: http://localhost:3939
-    ##   Posit Connect API Key: ***********Mfgd
+    ##   Posit Connect API Key: ***********gQho
 
 ``` r
 
