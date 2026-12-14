@@ -19,7 +19,7 @@ set access controls, and tags:
 bnd <- bundle_static(system.file("logo.png", package = "connectapi"))
 ```
 
-    ## Bundling directory (/tmp/Rtmp49MInL/bundledir247a3c772f8f)
+    ## Bundling directory (/tmp/Rtmp7OVduL/bundledir24b87aae4b06)
 
 ``` r
 
@@ -28,7 +28,7 @@ content_1 <- deploy(client, bnd, title = "App 1")
 
     ## Getting content endpoint
 
-    ## Found EXISTING content bab9cb3d-010f-4160-aa49-ac0d23d5706e with name mwlefoodfieexombwkkeulbfd on http://localhost:3939
+    ## Found EXISTING content 5fabd4c1-8e7a-4faa-a2b5-18eca432a647 with name mwlefoodfieexombwkkeulbfd on http://localhost:3939
 
     ## Uploading bundle
 
@@ -41,7 +41,7 @@ content_2 <- deploy(client, bnd, title = "App 2")
 
     ## Getting content endpoint
 
-    ## Found EXISTING content 092747e4-cae1-4747-b5ed-5727e69c1e56 with name pbcyvkgufivjubqtxvafbsnay on http://localhost:3939
+    ## Found EXISTING content b6d660ab-5a86-4608-ab1e-76093ebaec46 with name pbcyvkgufivjubqtxvafbsnay on http://localhost:3939
 
     ## Uploading bundle
 
@@ -72,9 +72,9 @@ set_content_tags(content_1, tag_1)
     ##    └── Permissions
 
     ## Posit Connect Content Task: 
-    ##   Content GUID: bab9cb3d-010f-4160-aa49-ac0d23d5706e
-    ##   URL: http://localhost:3939/connect/#/apps/bab9cb3d-010f-4160-aa49-ac0d23d5706e
-    ##   Task ID: p6AVCd7vKLTFGVPV
+    ##   Content GUID: 5fabd4c1-8e7a-4faa-a2b5-18eca432a647
+    ##   URL: http://localhost:3939/connect/#/apps/5fabd4c1-8e7a-4faa-a2b5-18eca432a647
+    ##   Task ID: run9SHDc2150GsJE
 
 ``` r
 
@@ -86,45 +86,45 @@ set_content_tags(content_2, tag_1)
     ##    └── Permissions
 
     ## Posit Connect Content Task: 
-    ##   Content GUID: 092747e4-cae1-4747-b5ed-5727e69c1e56
-    ##   URL: http://localhost:3939/connect/#/apps/092747e4-cae1-4747-b5ed-5727e69c1e56
-    ##   Task ID: pIMzhWuuadaACX4X
+    ##   Content GUID: b6d660ab-5a86-4608-ab1e-76093ebaec46
+    ##   URL: http://localhost:3939/connect/#/apps/b6d660ab-5a86-4608-ab1e-76093ebaec46
+    ##   Task ID: VkLpVothR4WStvFW
 
 ``` r
 
 content_add_user(content_1, user_restricted$guid, role = "viewer")
 ```
 
-    ## Adding permission for user '6b333971-bd38-478f-9e7b-948a15f2330d' with role 'viewer'
+    ## Adding permission for user '107b2da3-741c-412c-b6b5-03806ac644bb' with role 'viewer'
 
     ## Posit Connect Content Task: 
-    ##   Content GUID: bab9cb3d-010f-4160-aa49-ac0d23d5706e
-    ##   URL: http://localhost:3939/connect/#/apps/bab9cb3d-010f-4160-aa49-ac0d23d5706e
-    ##   Task ID: p6AVCd7vKLTFGVPV
+    ##   Content GUID: 5fabd4c1-8e7a-4faa-a2b5-18eca432a647
+    ##   URL: http://localhost:3939/connect/#/apps/5fabd4c1-8e7a-4faa-a2b5-18eca432a647
+    ##   Task ID: run9SHDc2150GsJE
 
 ``` r
 
 content_add_user(content_1, user_all$guid, "viewer")
 ```
 
-    ## Adding permission for user 'bae8b20c-066d-4d41-a766-0502a6871620' with role 'viewer'
+    ## Adding permission for user '3d9853a9-9232-4585-9ddc-69c53f328935' with role 'viewer'
 
     ## Posit Connect Content Task: 
-    ##   Content GUID: bab9cb3d-010f-4160-aa49-ac0d23d5706e
-    ##   URL: http://localhost:3939/connect/#/apps/bab9cb3d-010f-4160-aa49-ac0d23d5706e
-    ##   Task ID: p6AVCd7vKLTFGVPV
+    ##   Content GUID: 5fabd4c1-8e7a-4faa-a2b5-18eca432a647
+    ##   URL: http://localhost:3939/connect/#/apps/5fabd4c1-8e7a-4faa-a2b5-18eca432a647
+    ##   Task ID: run9SHDc2150GsJE
 
 ``` r
 
 content_add_user(content_2, user_all$guid, "viewer")
 ```
 
-    ## Adding permission for user 'bae8b20c-066d-4d41-a766-0502a6871620' with role 'viewer'
+    ## Adding permission for user '3d9853a9-9232-4585-9ddc-69c53f328935' with role 'viewer'
 
     ## Posit Connect Content Task: 
-    ##   Content GUID: 092747e4-cae1-4747-b5ed-5727e69c1e56
-    ##   URL: http://localhost:3939/connect/#/apps/092747e4-cae1-4747-b5ed-5727e69c1e56
-    ##   Task ID: pIMzhWuuadaACX4X
+    ##   Content GUID: b6d660ab-5a86-4608-ab1e-76093ebaec46
+    ##   URL: http://localhost:3939/connect/#/apps/b6d660ab-5a86-4608-ab1e-76093ebaec46
+    ##   Task ID: VkLpVothR4WStvFW
 
 ## Retrieve the Content List
 
@@ -174,16 +174,16 @@ c_with_p$permission
     ## # A tibble: 2 × 5
     ##   id    content_guid                         principal_guid principal_type role 
     ##   <chr> <chr>                                <chr>          <chr>          <chr>
-    ## 1 3     092747e4-cae1-4747-b5ed-5727e69c1e56 bae8b20c-066d… user           view…
-    ## 2 NA    092747e4-cae1-4747-b5ed-5727e69c1e56 4e3aef8c-f38f… user           owner
+    ## 1 3     b6d660ab-5a86-4608-ab1e-76093ebaec46 3d9853a9-9232… user           view…
+    ## 2 NA    b6d660ab-5a86-4608-ab1e-76093ebaec46 ac437d70-a288… user           owner
     ## 
     ## [[2]]
     ## # A tibble: 3 × 5
     ##   id    content_guid                         principal_guid principal_type role 
     ##   <chr> <chr>                                <chr>          <chr>          <chr>
-    ## 1 1     bab9cb3d-010f-4160-aa49-ac0d23d5706e 6b333971-bd38… user           view…
-    ## 2 2     bab9cb3d-010f-4160-aa49-ac0d23d5706e bae8b20c-066d… user           view…
-    ## 3 NA    bab9cb3d-010f-4160-aa49-ac0d23d5706e 4e3aef8c-f38f… user           owner
+    ## 1 1     5fabd4c1-8e7a-4faa-a2b5-18eca432a647 107b2da3-741c… user           view…
+    ## 2 2     5fabd4c1-8e7a-4faa-a2b5-18eca432a647 3d9853a9-9232… user           view…
+    ## 3 NA    5fabd4c1-8e7a-4faa-a2b5-18eca432a647 ac437d70-a288… user           owner
 
 ## Filter the Content List
 
