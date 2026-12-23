@@ -709,3 +709,134 @@ test_that("content_restart doesn't retry if error isn't a 500", {
     )
   )
 })
+
+test_that("Content$update() updates local content data from PATCH response", {
+  mock_connect <- MockConnect$new("2025.09.0")
+  mock_connect$mock_response(
+    "GET",
+    "v1/content/test-guid",
+    content = list(
+      guid = "test-guid",
+      title = "Old Title",
+      description = "old description"
+    )
+  )
+  mock_connect$mock_response(
+    "PATCH",
+    "v1/content/test-guid",
+    content = list(
+      guid = "test-guid",
+      title = "New Title",
+      description = "new description"
+    )
+  )
+
+  item <- content_item(mock_connect, "test-guid")
+  res <- item$update(title = "New Title", description = "new description")
+
+  expect_identical(res, item)
+  expect_equal(item$content$title, "New Title")
+  expect_equal(item$content$description, "new description")
+
+  # Empty update makes no request and preserves local data
+  item$update()
+  expect_equal(
+    mock_connect$call_log,
+    c(
+      "GET https://connect.example/__api__/v1/content/test-guid",
+      "PATCH https://connect.example/__api__/v1/content/test-guid"
+    )
+  )
+})
+
+test_that("update wrappers rely on Content$update() without extra GET requests", {
+  mock_connect <- MockConnect$new("2025.09.0")
+  mock_connect$mock_response(
+    "GET",
+    "v1/content/test-guid",
+    content = list(
+      guid = "test-guid",
+      title = "Initial Title",
+      run_as = NULL,
+      run_as_current_user = FALSE,
+      locked = FALSE,
+      locked_message = ""
+    )
+  )
+  mock_connect$mock_response(
+    "PATCH",
+    "v1/content/test-guid",
+    content = list(
+      guid = "test-guid",
+      title = "Updated Title",
+      run_as = NULL,
+      run_as_current_user = FALSE,
+      locked = FALSE,
+      locked_message = ""
+    )
+  )
+  mock_connect$mock_response(
+    "PATCH",
+    "v1/content/test-guid",
+    content = list(
+      guid = "test-guid",
+      title = "Updated Title",
+      run_as = "rstudio-connect",
+      run_as_current_user = TRUE,
+      locked = FALSE,
+      locked_message = ""
+    )
+  )
+  mock_connect$mock_response(
+    "PATCH",
+    "v1/content/test-guid",
+    content = list(
+      guid = "test-guid",
+      title = "Updated Title",
+      run_as = "rstudio-connect",
+      run_as_current_user = TRUE,
+      locked = TRUE,
+      locked_message = "Maintenance"
+    )
+  )
+  mock_connect$mock_response(
+    "PATCH",
+    "v1/content/test-guid",
+    content = list(
+      guid = "test-guid",
+      title = "Updated Title",
+      run_as = "rstudio-connect",
+      run_as_current_user = TRUE,
+      locked = FALSE,
+      locked_message = ""
+    )
+  )
+
+  item <- content_item(mock_connect, "test-guid")
+
+  content_update(item, title = "Updated Title")
+  expect_equal(item$content$title, "Updated Title")
+
+  set_run_as(item, run_as = "rstudio-connect", run_as_current_user = TRUE)
+  expect_equal(item$content$run_as, "rstudio-connect")
+  expect_true(item$content$run_as_current_user)
+
+  lock_content(item, locked_message = "Maintenance")
+  expect_true(item$content$locked)
+  expect_equal(item$content$locked_message, "Maintenance")
+
+  unlock_content(item)
+  expect_false(item$content$locked)
+  expect_equal(item$content$locked_message, "")
+
+  expect_equal(
+    mock_connect$call_log,
+    c(
+      "GET https://connect.example/__api__/v1/content/test-guid",
+      "PATCH https://connect.example/__api__/v1/content/test-guid",
+      "PATCH https://connect.example/__api__/v1/content/test-guid",
+      "PATCH https://connect.example/__api__/v1/content/test-guid",
+      "PATCH https://connect.example/__api__/v1/content/test-guid"
+    )
+  )
+})
