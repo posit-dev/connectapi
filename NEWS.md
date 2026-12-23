@@ -1,5 +1,11 @@
 # connectapi (development version)
 
+- `Content$update()` now replaces `self$content` with the response from the
+  `PATCH` request, and functions calling `Content$update()` internally
+  (`content_update()`, `set_run_as()`, `lock_content()`, and
+  `unlock_content()`) no longer make a redundant `GET` request afterward
+  (#456).
+
 - `deploy_repo()` gains a `polling` argument, passed through to the repository
   settings, which controls whether Connect polls the git repository for updates.
   It defaults to `TRUE`, and `Content$repo_set()` also defaults to

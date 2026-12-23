@@ -72,7 +72,7 @@ Content <- R6::R6Class(
       body <- rlang::list2(...)
       if (length(body)) {
         # Only need to make a request if there are changes
-        con$PATCH(url, body = body)
+        self$content <- con$PATCH(url, body = body)
       }
       self
     },
@@ -942,8 +942,6 @@ set_run_as <- function(content, run_as, run_as_current_user = FALSE) {
 
   content$update(run_as = run_as, run_as_current_user = run_as_current_user)
 
-  invisible(content$get_content_remote())
-
   return(content)
 }
 
@@ -1012,8 +1010,6 @@ content_update <- function(content, ...) {
 
   content$update(...)
 
-  content$get_content_remote()
-
   return(content)
 }
 
@@ -1079,7 +1075,6 @@ lock_content <- function(content, locked_message = "") {
   }
 
   content$update(!!!update_params)
-  content$get_content_remote()
 
   return(content)
 }
@@ -1091,7 +1086,6 @@ unlock_content <- function(content) {
   error_if_less_than(content$connect$version, "2024.08.0")
 
   content$update(locked = FALSE, locked_message = "")
-  content$get_content_remote()
 
   return(content)
 }
